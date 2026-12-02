@@ -33,3 +33,4 @@ use the editor.
 - Fractals render with WebGL2 fragment shaders in src/lib/*-gl.ts; deep zooms switch to emulated double-float (df64) math — float32 alone pixelates past ~1e-5.
 - Thumbnails are rendered client-side via one shared offscreen WebGL context into data URLs, to avoid exceeding browser WebGL context limits.
 - Zoom destinations live as data in src/lib/fractals.ts; add new categories as new route folders under the start screen.
+- Mandelbulb is raymarched in src/lib/mandelbulb-gl.ts; zoom narrows the camera FOV and re-aims through the clicked pixel (pure math in src/lib/mandelbulb.ts, tested) so hit epsilon scales with pixel footprint.

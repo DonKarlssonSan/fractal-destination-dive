@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MandelbrotIndexRouteImport } from './routes/mandelbrot.index'
 import { Route as MandelbrotPointIdRouteImport } from './routes/mandelbrot.$pointId'
+import { Route as MandelbulbIndexRouteImport } from './routes/mandelbulb.index'
+import { Route as MandelbulbVariantIdRouteImport } from './routes/mandelbulb.$variantId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,69 @@ const MandelbrotPointIdRoute = MandelbrotPointIdRouteImport.update({
   path: '/mandelbrot/$pointId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MandelbulbIndexRoute = MandelbulbIndexRouteImport.update({
+  id: '/mandelbulb/',
+  path: '/mandelbulb/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MandelbulbVariantIdRoute = MandelbulbVariantIdRouteImport.update({
+  id: '/mandelbulb/$variantId',
+  path: '/mandelbulb/$variantId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
+  '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
   '/mandelbrot/': typeof MandelbrotIndexRoute
+  '/mandelbulb/': typeof MandelbulbIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
+  '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
   '/mandelbrot': typeof MandelbrotIndexRoute
+  '/mandelbulb': typeof MandelbulbIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
+  '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
   '/mandelbrot/': typeof MandelbrotIndexRoute
+  '/mandelbulb/': typeof MandelbulbIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/mandelbrot/$pointId' | '/mandelbrot/'
+  fullPaths:
+    | '/'
+    | '/mandelbrot/$pointId'
+    | '/mandelbulb/$variantId'
+    | '/mandelbrot/'
+    | '/mandelbulb/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mandelbrot/$pointId' | '/mandelbrot'
-  id: '__root__' | '/' | '/mandelbrot/$pointId' | '/mandelbrot/'
+  to:
+    | '/'
+    | '/mandelbrot/$pointId'
+    | '/mandelbulb/$variantId'
+    | '/mandelbrot'
+    | '/mandelbulb'
+  id:
+    | '__root__'
+    | '/'
+    | '/mandelbrot/$pointId'
+    | '/mandelbulb/$variantId'
+    | '/mandelbrot/'
+    | '/mandelbulb/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MandelbrotPointIdRoute: typeof MandelbrotPointIdRoute
+  MandelbulbVariantIdRoute: typeof MandelbulbVariantIdRoute
   MandelbrotIndexRoute: typeof MandelbrotIndexRoute
+  MandelbulbIndexRoute: typeof MandelbulbIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,13 +118,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MandelbrotPointIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mandelbulb/': {
+      id: '/mandelbulb/'
+      path: '/mandelbulb'
+      fullPath: '/mandelbulb/'
+      preLoaderRoute: typeof MandelbulbIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mandelbulb/$variantId': {
+      id: '/mandelbulb/$variantId'
+      path: '/mandelbulb/$variantId'
+      fullPath: '/mandelbulb/$variantId'
+      preLoaderRoute: typeof MandelbulbVariantIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MandelbrotPointIdRoute: MandelbrotPointIdRoute,
+  MandelbulbVariantIdRoute: MandelbulbVariantIdRoute,
   MandelbrotIndexRoute: MandelbrotIndexRoute,
+  MandelbulbIndexRoute: MandelbulbIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
