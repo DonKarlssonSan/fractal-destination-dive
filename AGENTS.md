@@ -39,3 +39,7 @@ use the editor.
 - Newton destinations and CPU verification math live in src/lib/newton.ts; src/lib/newton-gl.ts renders roots-of-unity polynomials with normalized reciprocals and df64, and Newton thumbnails share one offscreen context, so boundary targets stay verifiable without coupling Newton math to escape-time rendering.
 - Newton root palettes reference semantic tokens from src/styles.css; the renderer resolves them to sRGB once per context and uploads indexed colors, keeping thumbnail and animated basin colors consistent without per-frame CSS reads.
 - Newton thumbnail centers are curated separately from animation destinations in each point's data, so preview compositions can vary without changing verified deep-zoom targets.
+
+## Static hosting
+- GitHub Pages uses a separate `github-pages` build mode with Nitro disabled and all concrete routes prerendered; normal Lovable builds remain unchanged because Pages cannot run a server.
+- Keep static URL enumeration in `src/lib/static-pages.ts` derived from destination data, and use Vite's base URL for router links and public assets so repository-path and root-domain hosting both work.

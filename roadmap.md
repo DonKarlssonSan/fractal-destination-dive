@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Prepare a static GitHub Pages export with repository-path links
+- [x] Add GitHub Actions deployment and setup instructions
+- [x] Verify export configuration, all 29 routes, and existing app behavior; first Pages build/deployment awaits enabling GitHub Actions in repository Settings → Pages
+
 - [x] Add a sixth Mandelbrot destination (Starburst Hub) to the Mandelbrot page
 - [x] Publish the latest version
 - [x] Add "The inventor" info buttons with portraits to the Mandelbrot and Julia pages
