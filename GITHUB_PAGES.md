@@ -16,16 +16,17 @@ GitHub may require a paid plan for Pages from a private repository; check the re
 - Installs dependencies from the committed Bun lockfile and runs the tests.
 - Builds a separate static version, with GitHub's actual base path (including custom-domain/root sites).
 - Prerenders every category and all 24 destinations as HTML, so direct links and refreshes work without a server or a 404 redirect workaround.
-- Verifies the exported HTML and uploads only `dist/client` using GitHub's official Pages actions.
+- Downloads all CDN assets into the static export, verifies the HTML and images, and uploads only `dist/client` using GitHub's official Pages actions.
 - Deploys after every push to `main`, without committing generated files or creating a deployment branch.
 
-The normal Lovable preview and publish command remain unchanged. Rendering, animation, and thumbnails run in the browser; portraits still use the existing CDN and fonts use Google Fonts. GitHub Pages cannot run server functions, login services, or private-key APIs; revisit this setup if those are added later.
+The normal Lovable preview and publish command remain unchanged. Rendering, animation, and thumbnails run in the browser; GitHub Pages serves its own copies of the info images, while fonts use Google Fonts. Asset downloads require the published Lovable site's asset endpoint during export, but no Lovable connection is needed to serve images afterward. GitHub Pages cannot run server functions, login services, or private-key APIs; revisit this setup if those are added later.
 
 ## Local export
 
 ```sh
 bun install --frozen-lockfile
 GITHUB_PAGES_BASE_PATH=/fractal-destination-dive/ bun run build:pages
+bun scripts/export-pages-assets.ts
 bun scripts/check-pages.ts
 ```
 

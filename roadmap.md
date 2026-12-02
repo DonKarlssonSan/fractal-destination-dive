@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Fix all GitHub Pages info images with base-path-aware URLs and verified static asset copies
+
 - [x] Prepare a static GitHub Pages export with repository-path links
 - [x] Add GitHub Actions deployment and setup instructions
 - [x] Verify export configuration, all 29 routes, and existing app behavior; first Pages build/deployment awaits enabling GitHub Actions in repository Settings → Pages

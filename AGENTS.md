@@ -43,3 +43,4 @@ use the editor.
 ## Static hosting
 - GitHub Pages uses a separate `github-pages` build mode with Nitro disabled and all concrete routes prerendered; normal Lovable builds remain unchanged because Pages cannot run a server.
 - Keep static URL enumeration in `src/lib/static-pages.ts` derived from destination data, and use Vite's base URL for router links and public assets so repository-path and root-domain hosting both work.
+- Export CDN asset copies with `scripts/export-pages-assets.ts` after the Pages build and resolve info image URLs through `assetUrl`; Pages lacks Lovable's asset endpoint, while normal Lovable URLs must remain unchanged.

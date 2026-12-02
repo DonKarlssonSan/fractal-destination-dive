@@ -31,6 +31,8 @@ jobs:
         env:
           GITHUB_PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: bun run build:pages
+      - name: Export info images
+        run: bun scripts/export-pages-assets.ts
       - name: Check exported pages
         run: bun scripts/check-pages.ts
       - name: Disable Jekyll processing
