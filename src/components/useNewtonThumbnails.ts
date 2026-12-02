@@ -17,7 +17,7 @@ export function useNewtonThumbnails(points: NewtonPoint[], width = 560, height =
     const step = () => {
       const point = points[index];
       if (!point) { dispose(); return; }
-      r.render({ ...point, scale: point.thumbScale, iter: newtonIterations(point.thumbScale) });
+      r.render({ ...point, x: point.thumbCenter[0], y: point.thumbCenter[1], scale: point.thumbScale, iter: newtonIterations(point.thumbScale) });
       const url = canvas.toDataURL("image/jpeg", 0.88);
       setUrls((old) => ({ ...old, [point.id]: url }));
       index++; raf = requestAnimationFrame(step);
