@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { bulbVariants, initialCamera, zoomAt, type Camera } from "@/lib/mandelbulb";
+import { bulbVariants, initialCamera, MAX_ZOOM, zoomAt, type Camera } from "@/lib/mandelbulb";
 import { createBulbRenderer } from "@/lib/mandelbulb-gl";
 
 export const Route = createFileRoute("/mandelbulb/$variantId")({
@@ -52,7 +52,9 @@ function Bulb() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", draw); };
   }, [variant, cam]);
 
+  const atMax = 0.5 / cam.tan >= MAX_ZOOM - 1e-6;
   const onClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (atMax) return;
     const b = e.currentTarget.getBoundingClientRect();
     setHistory((h) => [...h, zoomAt(h[h.length - 1]!, e.clientX - b.left, e.clientY - b.top, b.width, b.height)]);
   };
@@ -60,13 +62,13 @@ function Bulb() {
 
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-background">
-      <canvas ref={canvasRef} onClick={onClick} className="absolute inset-0 h-full w-full cursor-zoom-in" data-testid="bulb-canvas" />
+      <canvas ref={canvasRef} onClick={onClick} className={`absolute inset-0 h-full w-full ${atMax ? "cursor-default" : "cursor-zoom-in"}`} data-testid="bulb-canvas" />
       {noGl && <p className="absolute inset-0 grid place-items-center">Your browser does not support WebGL2.</p>}
       <div className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-background/80 to-transparent p-6">
         <div className="pointer-events-auto inline-block">
           <Link to="/mandelbulb" className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground hover:text-primary">← All variants</Link>
           <h1 className="mt-2 font-display text-3xl md:text-5xl">{variant.name}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Click anywhere to zoom in there.</p>
+          <p className="mt-1 text-sm text-muted-foreground">{atMax ? "Maximum detail reached — zoom out or reset." : "Click anywhere to zoom in there."}</p>
         </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-linear-to-t from-background/80 to-transparent p-6">

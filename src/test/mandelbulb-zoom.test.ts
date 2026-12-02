@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bulbVariants, initialCamera, zoomAt, ZOOM_STEP } from "@/lib/mandelbulb";
+import { bulbVariants, initialCamera, MAX_ZOOM, zoomAt, ZOOM_STEP } from "@/lib/mandelbulb";
 
 describe("mandelbulb click zoom", () => {
   const cam = initialCamera(bulbVariants[0]!);
@@ -19,5 +19,10 @@ describe("mandelbulb click zoom", () => {
   it("clicking the center keeps the direction", () => {
     const z = zoomAt(cam, 400, 300, 800, 600);
     z.f.forEach((x, i) => expect(x).toBeCloseTo(cam.f[i]!));
+  });
+  it("stops at the maximum zoom", () => {
+    let c = cam;
+    for (let i = 0; i < 30; i++) c = zoomAt(c, 400, 300, 800, 600);
+    expect(0.5 / c.tan).toBeCloseTo(MAX_ZOOM);
   });
 });

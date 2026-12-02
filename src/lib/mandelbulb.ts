@@ -44,6 +44,13 @@ export function initialCamera(v: BulbVariant): Camera {
 }
 
 export const ZOOM_STEP = 2;
+/** Past this, float32 GPU math can't resolve pixel-sized detail and the surface turns to noise. */
+export const MAX_ZOOM = 8192;
+
+/** Deeper views need more fractal iterations for an accurate surface. */
+export function iterationsForZoom(zoom: number): number {
+  return Math.min(40, Math.round(12 + 2 * Math.log2(Math.max(1, zoom))));
+}
 
 /**
  * Re-aim the camera through a clicked pixel and zoom in one step.
@@ -53,5 +60,5 @@ export function zoomAt(cam: Camera, px: number, py: number, w: number, h: number
   const ux = (px - 0.5 * w) / (0.5 * h);
   const uy = (0.5 * h - py) / (0.5 * h);
   const d: Vec3 = [0, 1, 2].map((i) => cam.f[i]! + (ux * cam.r[i]! + uy * cam.u[i]!) * cam.tan) as Vec3;
-  return lookAlong(cam.pos, d, cam.tan / ZOOM_STEP);
+  return lookAlong(cam.pos, d, Math.max(cam.tan / ZOOM_STEP, 0.5 / MAX_ZOOM));
 }
