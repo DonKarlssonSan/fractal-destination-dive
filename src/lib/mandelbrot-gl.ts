@@ -7,6 +7,7 @@ const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 u_res; uniform vec4 u_center; uniform float u_scale;
 uniform int u_iter; uniform bool u_deep; uniform vec3 u_pal; uniform float u_one;
+uniform bool u_julia; uniform vec2 u_k;
 out vec4 outColor;
 // A uniform multiply is an optimization barrier: the compiler cannot assume
 // u_one is 1 and algebraically erase the round-off correction terms.
@@ -38,6 +39,7 @@ void main(){
   if(!u_deep){
     vec2 c=vec2(u_center.x+u_center.y, u_center.z+u_center.w)+p;
     vec2 z=vec2(0.);
+    if(u_julia){ z=c; c=u_k; }
     for(int i=0;i<8000;i++){
       if(i>=u_iter) break;
       z=vec2(z.x*z.x-z.y*z.y, 2.*z.x*z.y)+c;
@@ -47,6 +49,7 @@ void main(){
     vec2 cx=ds_add(u_center.xy, vec2(p.x,0.));
     vec2 cy=ds_add(u_center.zw, vec2(p.y,0.));
     vec2 zx=vec2(0.), zy=vec2(0.);
+    if(u_julia){ zx=cx; zy=cy; cx=vec2(u_k.x,0.); cy=vec2(u_k.y,0.); }
     for(int i=0;i<8000;i++){
       if(i>=u_iter) break;
       vec2 x2=ds_mul(zx,zx); vec2 y2=ds_mul(zy,zy);
@@ -64,7 +67,7 @@ void main(){
   outColor=vec4(pow(col,vec3(0.9)),1.);
 }`;
 
-export type View = { x: number; y: number; scale: number; iter: number; palette: [number, number, number] };
+export type View = { x: number; y: number; scale: number; iter: number; palette: [number, number, number]; julia?: [number, number] | undefined };
 
 function split(v: number): [number, number] {
   const hi = Math.fround(v);
@@ -93,7 +96,7 @@ export function createRenderer(canvas: HTMLCanvasElement, preserve = false) {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = (n: string) => gl.getUniformLocation(prog, n);
-  const U = { res: u("u_res"), center: u("u_center"), scale: u("u_scale"), iter: u("u_iter"), deep: u("u_deep"), pal: u("u_pal"), one: u("u_one") };
+  const U = { res: u("u_res"), center: u("u_center"), scale: u("u_scale"), iter: u("u_iter"), deep: u("u_deep"), pal: u("u_pal"), one: u("u_one"), julia: u("u_julia"), k: u("u_k") };
 
   return {
     render(v: View) {
@@ -107,6 +110,8 @@ export function createRenderer(canvas: HTMLCanvasElement, preserve = false) {
       gl.uniform1i(U.deep, v.scale < 2e-5 ? 1 : 0);
       gl.uniform3f(U.pal, ...v.palette);
       gl.uniform1f(U.one, 1);
+      gl.uniform1i(U.julia, v.julia ? 1 : 0);
+      gl.uniform2f(U.k, v.julia?.[0] ?? 0, v.julia?.[1] ?? 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     /** Pass loseContext only for throwaway canvases: a lost context cannot be reacquired on the same canvas. */

@@ -73,9 +73,10 @@ function Zoom() {
         // ease in at the very start so the zoom doesn't jerk
         const t = s.elapsed < 1.5 ? (s.elapsed * s.elapsed) / 3 : s.elapsed - 0.75;
         const sc = Math.max(point.endScale, START_SCALE * Math.exp(-SPEED * t));
-        const cx = -0.5 + (point.x + 0.5) * Math.min(1, s.elapsed / 3);
+        const x0 = point.julia ? 0 : -0.5;
+        const cx = x0 + (point.x - x0) * Math.min(1, s.elapsed / 3);
         const cy = point.y * Math.min(1, s.elapsed / 3);
-        r.render({ x: s.elapsed >= 3 ? point.x : cx, y: s.elapsed >= 3 ? point.y : cy, scale: sc, iter: iterationsForScale(sc), palette: point.palette });
+        r.render({ x: s.elapsed >= 3 ? point.x : cx, y: s.elapsed >= 3 ? point.y : cy, scale: sc, iter: iterationsForScale(sc), palette: point.palette, julia: point.julia });
         lastDrawn = s.elapsed;
         setScale(sc);
         if (s.elapsed >= total) setPlaying(false);

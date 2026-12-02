@@ -16,7 +16,7 @@ export function useThumbnails(points: ZoomPoint[], w = 560, h = 380) {
     const step = () => {
       const p = points[i];
       if (cancelled || !p) return r.dispose(true);
-      r.render({ x: p.x, y: p.y, scale: p.thumbScale, iter: iterationsForScale(p.thumbScale), palette: p.palette });
+      r.render({ x: p.x, y: p.y, scale: p.thumbScale, iter: iterationsForScale(p.thumbScale), palette: p.palette, julia: p.julia });
       const url = canvas.toDataURL("image/jpeg", 0.88);
       setUrls((u) => ({ ...u, [p.id]: url }));
       i++;

@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JuliaIndexRouteImport } from './routes/julia.index'
+import { Route as JuliaPointIdRouteImport } from './routes/julia.$pointId'
 import { Route as MandelbrotIndexRouteImport } from './routes/mandelbrot.index'
 import { Route as MandelbrotPointIdRouteImport } from './routes/mandelbrot.$pointId'
 import { Route as MandelbulbIndexRouteImport } from './routes/mandelbulb.index'
@@ -18,6 +20,16 @@ import { Route as MandelbulbVariantIdRouteImport } from './routes/mandelbulb.$va
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JuliaIndexRoute = JuliaIndexRouteImport.update({
+  id: '/julia/',
+  path: '/julia/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JuliaPointIdRoute = JuliaPointIdRouteImport.update({
+  id: '/julia/$pointId',
+  path: '/julia/$pointId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MandelbrotIndexRoute = MandelbrotIndexRouteImport.update({
@@ -43,23 +55,29 @@ const MandelbulbVariantIdRoute = MandelbulbVariantIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/julia/$pointId': typeof JuliaPointIdRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
   '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
+  '/julia/': typeof JuliaIndexRoute
   '/mandelbrot/': typeof MandelbrotIndexRoute
   '/mandelbulb/': typeof MandelbulbIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/julia/$pointId': typeof JuliaPointIdRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
   '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
+  '/julia': typeof JuliaIndexRoute
   '/mandelbrot': typeof MandelbrotIndexRoute
   '/mandelbulb': typeof MandelbulbIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/julia/$pointId': typeof JuliaPointIdRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
   '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
+  '/julia/': typeof JuliaIndexRoute
   '/mandelbrot/': typeof MandelbrotIndexRoute
   '/mandelbulb/': typeof MandelbulbIndexRoute
 }
@@ -67,30 +85,38 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/julia/$pointId'
     | '/mandelbrot/$pointId'
     | '/mandelbulb/$variantId'
+    | '/julia/'
     | '/mandelbrot/'
     | '/mandelbulb/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/julia/$pointId'
     | '/mandelbrot/$pointId'
     | '/mandelbulb/$variantId'
+    | '/julia'
     | '/mandelbrot'
     | '/mandelbulb'
   id:
     | '__root__'
     | '/'
+    | '/julia/$pointId'
     | '/mandelbrot/$pointId'
     | '/mandelbulb/$variantId'
+    | '/julia/'
     | '/mandelbrot/'
     | '/mandelbulb/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JuliaPointIdRoute: typeof JuliaPointIdRoute
   MandelbrotPointIdRoute: typeof MandelbrotPointIdRoute
   MandelbulbVariantIdRoute: typeof MandelbulbVariantIdRoute
+  JuliaIndexRoute: typeof JuliaIndexRoute
   MandelbrotIndexRoute: typeof MandelbrotIndexRoute
   MandelbulbIndexRoute: typeof MandelbulbIndexRoute
 }
@@ -102,6 +128,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/julia/': {
+      id: '/julia/'
+      path: '/julia'
+      fullPath: '/julia/'
+      preLoaderRoute: typeof JuliaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/julia/$pointId': {
+      id: '/julia/$pointId'
+      path: '/julia/$pointId'
+      fullPath: '/julia/$pointId'
+      preLoaderRoute: typeof JuliaPointIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mandelbrot/': {
@@ -137,8 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JuliaPointIdRoute: JuliaPointIdRoute,
   MandelbrotPointIdRoute: MandelbrotPointIdRoute,
   MandelbulbVariantIdRoute: MandelbulbVariantIdRoute,
+  JuliaIndexRoute: JuliaIndexRoute,
   MandelbrotIndexRoute: MandelbrotIndexRoute,
   MandelbulbIndexRoute: MandelbulbIndexRoute,
 }
