@@ -7,7 +7,7 @@ const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 u_res; uniform vec4 u_center; uniform float u_scale;
 uniform float u_one; uniform bool u_deep; uniform int u_degree; uniform int u_iter;
-uniform vec3 u_pal; out vec4 outColor;
+uniform vec3 u_pal; uniform vec2 u_roots[8]; out vec4 outColor;
 float keep(float v){return v*u_one;}
 vec2 ds_add(vec2 a,vec2 b){
  float t1=keep(a.x+b.x);float e=keep(t1-a.x);
@@ -28,7 +28,7 @@ void main(){
  vec2 p=(gl_FragCoord.xy-.5*u_res)/(.5*u_res.y)*u_scale;
  vec2 x=ds_add(u_center.xy,vec2(p.x,0.)),y=ds_add(u_center.zw,vec2(p.y,0.));
  vec2 z=vec2(u_center.x+u_center.y,u_center.z+u_center.w)+p;
- float d=float(u_degree);int n=0;bool converged=false;
+ float d=float(u_degree);int n=0;bool converged=false;int rootIndex=0;
  for(int i=0;i<256;i++){
   if(i>=u_iter)break;
   float m=max(abs(z.x),abs(z.y));
@@ -58,15 +58,17 @@ void main(){
    z=((d-1.)*z+power)/d;
   }
   n=i+1;
-  // Convergence to a known root avoids costly residual powers after every step.
-  float angle=atan(z.y,z.x);
-  float root=floor(angle*d/6.28318530718+.5);
-  vec2 target=vec2(cos(root*6.28318530718/d),sin(root*6.28318530718/d));
-  if(dot(z-target,z-target)<1e-10){converged=true;break;}
+  // CPU-computed roots avoid GPU trigonometric approximation errors in the
+  // convergence predicate, which otherwise leave whole non-real basins black.
+  for(int k=0;k<8;k++){
+   if(k>=u_degree)break;
+   vec2 delta=z-u_roots[k];
+   if(dot(delta,delta)<1e-10){converged=true;rootIndex=k;break;}
+  }
+  if(converged)break;
  }
  if(!converged){outColor=vec4(.015,.02,.025,1.);return;}
- float root=mod(floor(atan(z.y,z.x)*d/6.28318530718+.5)+d,d);
- float hue=root/d;
+ float hue=float(rootIndex)/d;
  vec3 color=.52+.46*cos(6.28318530718*(hue+u_pal));
  float light=.32+.68*exp(-.025*float(n));
  outColor=vec4(color*light,1.);
@@ -104,7 +106,8 @@ export function createNewtonRenderer(canvas: HTMLCanvasElement, preserve = false
   const pos = gl.getAttribLocation(program, "a_pos");
   gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const U = { res: u("u_res"), center: u("u_center"), scale: u("u_scale"), one: u("u_one"), deep: u("u_deep"), degree: u("u_degree"), iter: u("u_iter"), pal: u("u_pal") };
+  const U = { res: u("u_res"), center: u("u_center"), scale: u("u_scale"), one: u("u_one"), deep: u("u_deep"), degree: u("u_degree"), iter: u("u_iter"), pal: u("u_pal"), roots: u("u_roots[0]") };
+  let lastDegree = 0;
   return {
     render(v: NewtonView) {
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -114,6 +117,14 @@ export function createNewtonRenderer(canvas: HTMLCanvasElement, preserve = false
       gl.uniform1f(U.scale, v.scale); gl.uniform1f(U.one, 1);
       gl.uniform1i(U.deep, v.scale < 2e-5 ? 1 : 0);
       gl.uniform1i(U.degree, v.degree); gl.uniform1i(U.iter, v.iter);
+      if (lastDegree !== v.degree) {
+        const roots = new Float32Array(16);
+        for (let i = 0; i < v.degree; i++) {
+          roots[2 * i] = Math.cos(2 * Math.PI * i / v.degree);
+          roots[2 * i + 1] = Math.sin(2 * Math.PI * i / v.degree);
+        }
+        gl.uniform2fv(U.roots, roots); lastDegree = v.degree;
+      }
       gl.uniform3f(U.pal, ...v.palette); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     dispose(loseContext = false) {

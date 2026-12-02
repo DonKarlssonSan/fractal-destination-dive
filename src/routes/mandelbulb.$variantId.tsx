@@ -13,6 +13,10 @@ export const Route = createFileRoute("/mandelbulb/$variantId")({
     meta: [
       { title: loaderData ? `${loaderData.variant.name} — Abyss` : "Mandelbulb — Abyss" },
       { name: "description", content: loaderData?.variant.description ?? "Mandelbulb explorer" },
+      { property: "og:title", content: loaderData ? `${loaderData.variant.name} — Abyss` : "Mandelbulb — Abyss" },
+      { property: "og:description", content: loaderData?.variant.description ?? "Mandelbulb explorer" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Bulb,

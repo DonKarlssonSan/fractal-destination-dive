@@ -11,6 +11,8 @@ export const Route = createFileRoute("/mandelbulb/")({
       { name: "description", content: "Six 3D Mandelbulb variants. Click anywhere to zoom in." },
       { property: "og:title", content: "Mandelbulb variants — Abyss" },
       { property: "og:description", content: "Six 3D Mandelbulb variants. Click anywhere to zoom in." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: BulbIndex,
