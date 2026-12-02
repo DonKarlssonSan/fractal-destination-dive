@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { mandelbrotPoints } from "@/lib/fractals";
+import { mandelbrotPerson } from "@/lib/people";
+import { PersonNote } from "@/components/PersonNote";
 import { useThumbnails } from "@/components/useThumbnails";
 
 export const Route = createFileRoute("/mandelbrot/")({
@@ -21,9 +23,12 @@ function MandelbrotIndex() {
   return (
     <main className="min-h-screen px-6 py-12 md:px-12">
       <div className="mx-auto max-w-6xl">
-        <Link to="/" className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground hover:text-primary">
-          ← Abyss
-        </Link>
+        <div className="flex items-start justify-between gap-4">
+          <Link to="/" className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground hover:text-primary">
+            ← Abyss
+          </Link>
+          <PersonNote person={mandelbrotPerson} />
+        </div>
         <h1 className="mt-6 font-display text-5xl md:text-7xl">Mandelbrot set</h1>
         <p className="mt-4 max-w-xl text-muted-foreground">Choose a destination. The zoom starts the moment you click.</p>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
