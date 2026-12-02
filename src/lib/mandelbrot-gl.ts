@@ -8,21 +8,29 @@ precision highp float;
 uniform vec2 u_res; uniform vec4 u_center; uniform float u_scale;
 uniform int u_iter; uniform bool u_deep; uniform vec3 u_pal; uniform float u_one;
 out vec4 outColor;
+// A uniform multiply is an optimization barrier: the compiler cannot assume
+// u_one is 1 and algebraically erase the round-off correction terms.
+float keep(float v){ return v*u_one; }
 vec2 ds_add(vec2 a, vec2 b){
-  float t1=a.x+b.x; float e=t1-a.x;
-  float t2=((b.x-e)+(a.x-(t1-e)))+a.y+b.y;
-  float h=t1+t2; return vec2(h, t2-(h-t1));
+  float t1=keep(a.x+b.x); float e=keep(t1-a.x);
+  float t2=keep(keep(keep(b.x-e)+keep(a.x-keep(t1-e)))+a.y+b.y);
+  float h=keep(t1+t2); return vec2(h, keep(t2-keep(h-t1)));
+}
+vec2 ds_split(float a){
+  // Keep 12 high mantissa bits. Unlike Dekker's arithmetic split, bit masking
+  // survives fast-math shader optimizations on Metal, DirectX and mobile GPUs.
+  float hi=uintBitsToFloat(floatBitsToUint(a)&0xFFFFF000u);
+  return vec2(hi, keep(a-hi));
 }
 vec2 ds_mul(vec2 a, vec2 b){
-  float c11=a.x*b.x; float sp=8193.*u_one;
-  float ca=a.x*sp; float cb=b.x*sp;
-  float a1=ca-(ca-a.x); float b1=cb-(cb-b.x);
-  float a2=a.x-a1; float b2=b.x-b1;
-  float c21=a2*b2+(a2*b1+(a1*b2+(a1*b1-c11)));
-  float c2=a.x*b.y+a.y*b.x;
-  float t1=c11+c2; float e=t1-c11;
-  float t2=a.y*b.y+((c2-e)+(c11-(t1-e)))+c21;
-  float h=t1+t2; return vec2(h, t2-(h-t1));
+  float c11=keep(a.x*b.x);
+  vec2 as=ds_split(a.x); vec2 bs=ds_split(b.x);
+  float a1=as.x; float a2=as.y; float b1=bs.x; float b2=bs.y;
+  float c21=keep(a2*b2+keep(a2*b1+keep(a1*b2+keep(a1*b1-c11))));
+  float c2=keep(a.x*b.y+a.y*b.x);
+  float t1=keep(c11+c2); float e=keep(t1-c11);
+  float t2=keep(a.y*b.y+keep(keep(c2-e)+keep(c11-keep(t1-e)))+c21);
+  float h=keep(t1+t2); return vec2(h, keep(t2-keep(h-t1)));
 }
 void main(){
   vec2 p=(gl_FragCoord.xy-0.5*u_res)/(0.5*u_res.y)*u_scale;
