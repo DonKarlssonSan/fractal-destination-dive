@@ -49,7 +49,7 @@ function Index() {
           <div className="p-6">
             <p className="font-mono text-xs text-primary">01 · Escape-time</p>
             <h2 className="mt-2 font-display text-3xl">Mandelbrot set</h2>
-            <p className="mt-2 text-muted-foreground">z → z² + c. Five hand-picked deep zooms into the most famous fractal.</p>
+            <p className="mt-2 text-muted-foreground">z → z² + c. Six hand-picked deep zooms into the most famous fractal.</p>
           </div>
         </Link>
         <Link

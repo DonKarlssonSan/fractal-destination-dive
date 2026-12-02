@@ -6,9 +6,9 @@ export const Route = createFileRoute("/mandelbrot/")({
   head: () => ({
     meta: [
       { title: "Mandelbrot zooms — Abyss" },
-      { name: "description", content: "Pick one of five famous Mandelbrot locations and watch an animated deep zoom." },
+      { name: "description", content: "Pick one of six famous Mandelbrot locations and watch an animated deep zoom." },
       { property: "og:title", content: "Mandelbrot zooms — Abyss" },
-      { property: "og:description", content: "Pick one of five famous Mandelbrot locations and watch an animated deep zoom." },
+      { property: "og:description", content: "Pick one of six famous Mandelbrot locations and watch an animated deep zoom." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

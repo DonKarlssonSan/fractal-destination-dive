@@ -72,6 +72,17 @@ export const mandelbrotPoints: ZoomPoint[] = [
     thumbScale: 0.003,
     palette: [0.1, 0.33, 0.67],
   },
+  {
+    id: "starburst-hub",
+    name: "Starburst Hub",
+    description:
+      "A Misiurewicz point in the upper half of the set: the critical orbit snaps onto a repelling cycle, leaving snowflake hubs that repeat forever.",
+    x: -0.56220262152303724,
+    y: 0.64281714907277532,
+    endScale: 2e-11,
+    thumbScale: 0.006,
+    palette: [0.85, 0.55, 0.15],
+  },
 ];
 
 export function iterationsForScale(scale: number): number {
