@@ -16,6 +16,8 @@ import { Route as MandelbrotIndexRouteImport } from './routes/mandelbrot.index'
 import { Route as MandelbrotPointIdRouteImport } from './routes/mandelbrot.$pointId'
 import { Route as MandelbulbIndexRouteImport } from './routes/mandelbulb.index'
 import { Route as MandelbulbVariantIdRouteImport } from './routes/mandelbulb.$variantId'
+import { Route as NewtonIndexRouteImport } from './routes/newton.index'
+import { Route as NewtonPointIdRouteImport } from './routes/newton.$pointId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,24 +54,38 @@ const MandelbulbVariantIdRoute = MandelbulbVariantIdRouteImport.update({
   path: '/mandelbulb/$variantId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewtonIndexRoute = NewtonIndexRouteImport.update({
+  id: '/newton/',
+  path: '/newton/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewtonPointIdRoute = NewtonPointIdRouteImport.update({
+  id: '/newton/$pointId',
+  path: '/newton/$pointId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/julia/$pointId': typeof JuliaPointIdRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
   '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
+  '/newton/$pointId': typeof NewtonPointIdRoute
   '/julia/': typeof JuliaIndexRoute
   '/mandelbrot/': typeof MandelbrotIndexRoute
   '/mandelbulb/': typeof MandelbulbIndexRoute
+  '/newton/': typeof NewtonIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/julia/$pointId': typeof JuliaPointIdRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
   '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
+  '/newton/$pointId': typeof NewtonPointIdRoute
   '/julia': typeof JuliaIndexRoute
   '/mandelbrot': typeof MandelbrotIndexRoute
   '/mandelbulb': typeof MandelbulbIndexRoute
+  '/newton': typeof NewtonIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,9 +93,11 @@ export interface FileRoutesById {
   '/julia/$pointId': typeof JuliaPointIdRoute
   '/mandelbrot/$pointId': typeof MandelbrotPointIdRoute
   '/mandelbulb/$variantId': typeof MandelbulbVariantIdRoute
+  '/newton/$pointId': typeof NewtonPointIdRoute
   '/julia/': typeof JuliaIndexRoute
   '/mandelbrot/': typeof MandelbrotIndexRoute
   '/mandelbulb/': typeof MandelbulbIndexRoute
+  '/newton/': typeof NewtonIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -88,27 +106,33 @@ export interface FileRouteTypes {
     | '/julia/$pointId'
     | '/mandelbrot/$pointId'
     | '/mandelbulb/$variantId'
+    | '/newton/$pointId'
     | '/julia/'
     | '/mandelbrot/'
     | '/mandelbulb/'
+    | '/newton/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/julia/$pointId'
     | '/mandelbrot/$pointId'
     | '/mandelbulb/$variantId'
+    | '/newton/$pointId'
     | '/julia'
     | '/mandelbrot'
     | '/mandelbulb'
+    | '/newton'
   id:
     | '__root__'
     | '/'
     | '/julia/$pointId'
     | '/mandelbrot/$pointId'
     | '/mandelbulb/$variantId'
+    | '/newton/$pointId'
     | '/julia/'
     | '/mandelbrot/'
     | '/mandelbulb/'
+    | '/newton/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -116,9 +140,11 @@ export interface RootRouteChildren {
   JuliaPointIdRoute: typeof JuliaPointIdRoute
   MandelbrotPointIdRoute: typeof MandelbrotPointIdRoute
   MandelbulbVariantIdRoute: typeof MandelbulbVariantIdRoute
+  NewtonPointIdRoute: typeof NewtonPointIdRoute
   JuliaIndexRoute: typeof JuliaIndexRoute
   MandelbrotIndexRoute: typeof MandelbrotIndexRoute
   MandelbulbIndexRoute: typeof MandelbulbIndexRoute
+  NewtonIndexRoute: typeof NewtonIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MandelbulbVariantIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newton/': {
+      id: '/newton/'
+      path: '/newton'
+      fullPath: '/newton/'
+      preLoaderRoute: typeof NewtonIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newton/$pointId': {
+      id: '/newton/$pointId'
+      path: '/newton/$pointId'
+      fullPath: '/newton/$pointId'
+      preLoaderRoute: typeof NewtonPointIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -180,9 +220,11 @@ const rootRouteChildren: RootRouteChildren = {
   JuliaPointIdRoute: JuliaPointIdRoute,
   MandelbrotPointIdRoute: MandelbrotPointIdRoute,
   MandelbulbVariantIdRoute: MandelbulbVariantIdRoute,
+  NewtonPointIdRoute: NewtonPointIdRoute,
   JuliaIndexRoute: JuliaIndexRoute,
   MandelbrotIndexRoute: MandelbrotIndexRoute,
   MandelbulbIndexRoute: MandelbulbIndexRoute,
+  NewtonIndexRoute: NewtonIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

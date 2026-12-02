@@ -3,6 +3,8 @@ import { juliaPoints, mandelbrotPoints } from "@/lib/fractals";
 import { useThumbnails } from "@/components/useThumbnails";
 import { bulbVariants } from "@/lib/mandelbulb";
 import { useBulbThumbnails } from "@/components/useBulbThumbnails";
+import { newtonPoints } from "@/lib/newton";
+import { useNewtonThumbnails } from "@/components/useNewtonThumbnails";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,14 +23,21 @@ export const Route = createFileRoute("/")({
 const preview = mandelbrotPoints.slice(0, 1);
 const juliaPreview = juliaPoints.slice(0, 1);
 const bulbPreview = bulbVariants.slice(0, 1);
+const newtonPreview = newtonPoints.slice(0, 1);
 
 function Index() {
   const thumbs = useThumbnails(preview, 900, 600);
-  const src = thumbs[preview[0]!.id];
+  const first = preview[0];
+  const src = first ? thumbs[first.id] : undefined;
   const juliaThumbs = useThumbnails(juliaPreview, 900, 600);
-  const juliaSrc = juliaThumbs[juliaPreview[0]!.id];
+  const firstJulia = juliaPreview[0];
+  const juliaSrc = firstJulia ? juliaThumbs[firstJulia.id] : undefined;
   const bulbThumbs = useBulbThumbnails(bulbPreview, 900, 600);
-  const bulbSrc = bulbThumbs[bulbPreview[0]!.id];
+  const firstBulb = bulbPreview[0];
+  const bulbSrc = firstBulb ? bulbThumbs[firstBulb.id] : undefined;
+  const newtonThumbs = useNewtonThumbnails(newtonPreview, 900, 600);
+  const firstNewton = newtonPreview[0];
+  const newtonSrc = firstNewton ? newtonThumbs[firstNewton.id] : undefined;
   return (
     <main className="min-h-screen px-6 py-16 md:px-12">
       <header className="mx-auto max-w-6xl">
@@ -78,10 +87,20 @@ function Index() {
             <p className="mt-2 text-muted-foreground">The Mandelbrot idea in three dimensions. Six variants — click to dive in.</p>
           </div>
         </Link>
+        <Link to="/newton" className="group overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary">
+          <div className="aspect-[3/2] overflow-hidden bg-muted">
+            {newtonSrc && <img src={newtonSrc} alt="Newton fractal basin boundaries" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />}
+          </div>
+          <div className="p-6">
+            <p className="font-mono text-xs text-primary">04 · Basins of attraction</p>
+            <h2 className="mt-2 font-display text-3xl">Newton fractals</h2>
+            <p className="mt-2 text-muted-foreground">Newton’s method, infinite boundaries. Six classic equations with animated deep zooms.</p>
+          </div>
+        </Link>
         <div className="flex flex-col justify-end rounded-2xl border border-dashed border-border p-6 text-muted-foreground">
-          <p className="font-mono text-xs">04 · More families</p>
+          <p className="font-mono text-xs">05 · More families</p>
           <h2 className="mt-2 font-display text-2xl text-foreground/60">Coming soon</h2>
-          <p className="mt-2 text-sm">Burning Ship, Newton fractals and more.</p>
+          <p className="mt-2 text-sm">Burning Ship and more.</p>
         </div>
       </section>
     </main>
