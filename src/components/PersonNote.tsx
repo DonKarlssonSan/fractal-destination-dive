@@ -26,22 +26,24 @@ export function PersonNote({ person }: { person: PersonNoteContent }) {
           {person.label}
         </span>
       </DialogTrigger>
-      <DialogContent className="max-w-lg gap-0 overflow-hidden rounded-2xl border-border bg-card p-0">
-        <div className="flex items-center gap-4 border-b border-border p-6">
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-lg flex-col gap-0 overflow-hidden rounded-2xl border-border bg-card p-0">
+        <div className="flex shrink-0 items-center gap-4 border-b border-border p-4 sm:p-5">
           <img
             src={person.thumb}
             alt={person.thumbAlt}
-            className="h-20 w-20 shrink-0 rounded-xl border border-border object-cover"
+            className="h-14 w-14 shrink-0 rounded-xl border border-border object-cover sm:h-16 sm:w-16"
             style={{ objectPosition: person.thumbPosition }}
           />
-          <DialogHeader className="text-left">
-            <DialogTitle className="font-display text-2xl">{person.name}</DialogTitle>
+          <DialogHeader className="min-w-0 text-left">
+            <DialogTitle className="truncate font-display text-xl sm:text-2xl">
+              {person.name}
+            </DialogTitle>
             <DialogDescription className="font-mono text-xs text-muted-foreground">
               {person.dates} · {person.role}
             </DialogDescription>
           </DialogHeader>
         </div>
-        <div className="space-y-3 p-6 text-sm leading-relaxed text-muted-foreground">
+        <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-4 text-[13px] leading-relaxed text-muted-foreground sm:space-y-3 sm:p-6 sm:text-sm">
           {person.paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -49,7 +51,7 @@ export function PersonNote({ person }: { person: PersonNoteContent }) {
             <img
               src={person.fullPhoto}
               alt={person.fullPhotoAlt ?? ""}
-              className="mt-4 w-full rounded-xl border border-border"
+              className="mx-auto mt-3 block h-auto max-h-[18vh] w-auto max-w-full rounded-xl border border-border sm:mt-4 sm:max-h-[28vh]"
             />
           )}
           <p className="pt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground/70">
