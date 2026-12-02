@@ -1,6 +1,9 @@
 # Abyss
 
-**Live app**: https://fractal-destination-dive.lovable.app
+
+**Live app**: https://donkarlssonsan.github.io/fractal-destination-dive
+
+(Lovable: https://fractal-destination-dive.lovable.app)
 
 ## Development
 
