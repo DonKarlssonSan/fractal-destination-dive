@@ -1,6 +1,8 @@
 import mandelbrotPortrait from "@/assets/mandelbrot_portrait.jpg.asset.json";
 import juliaPortrait from "@/assets/julia_portrait.jpg.asset.json";
 import juliaPhoto from "@/assets/julia_herglotz_photo.jpg.asset.json";
+import mandelbulbThumb from "@/assets/mandelbulb_thumb.jpg.asset.json";
+import mandelbulbValley from "@/assets/mandelbulb_valley.jpg.asset.json";
 
 export type PersonNoteContent = {
   id: string;
@@ -55,5 +57,25 @@ export const juliaPerson: PersonNoteContent = {
     "French mathematician who in 1918 published a 165-page memoir on the iteration of rational functions — much of it written while recovering from a First World War wound that destroyed most of his upper jaw.",
     "Fix a number c and iterate z → z² + c. Points whose orbit never runs off to infinity form the Julia set; everything else escapes. The boundary between the two is where all the structure lives, and it is exactly what you are zooming into here.",
     "With Pierre Fatou he founded the field almost single-handedly. The Mandelbrot set is in effect an index of his work: it sorts the values of c whose Julia set stays connected from those that shatter into dust.",
+  ],
+};
+
+export const mandelbulbPerson: PersonNoteContent = {
+  id: "mandelbulb",
+  label: "The inventors",
+  name: "The Mandelbulb",
+  dates: "2009",
+  role: "Daniel White & Paul Nylander",
+  thumb: mandelbulbThumb.url,
+  thumbAlt: "Render of the Mandelbulb, a bulbous 3D fractal sphere",
+  thumbPosition: "center",
+  fullPhoto: mandelbulbValley.url,
+  fullPhotoAlt: "Interior view deep inside a Mandelbulb render, with ribbed cliffs and a glowing cyan gorge",
+  credit:
+    "Renders: PantheraLeo1359531 · Wikimedia Commons — bulb CC0, interior CC BY 4.0",
+  paragraphs: [
+    "In 2009 the British mathematician Daniel White worked out how to carry the Mandelbrot rule into three dimensions: the same habit of squaring and adding, applied to a point in space instead of a point on a page.",
+    "That year Paul Nylander, an American software engineer, gave the shape its name and posted the first renders of it online. It spread in days — a sphere studded with smaller spheres, each of those studded with smaller ones still. The classic version bends each step's angle eight times over, which is why the bulb has eight lobes.",
+    "Whether it is a true fractal is still an open question: the trick that makes the flat one endlessly detailed does not carry over cleanly into space, so the surface may smooth out if you could only zoom far enough. Nobody has zoomed deep enough to settle it — which is what the click-to-dive view here is for.",
   ],
 };
