@@ -1,4 +1,4 @@
-import type { NewtonPoint } from "./newton";
+import { newtonColorThemes, type NewtonPoint } from "./newton";
 
 const VERT = `#version 300 es
 in vec2 a_pos; void main(){gl_Position=vec4(a_pos,0.,1.);}`;
@@ -7,7 +7,7 @@ const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 u_res; uniform vec4 u_center; uniform float u_scale;
 uniform float u_one; uniform bool u_deep; uniform int u_degree; uniform int u_iter;
-uniform vec3 u_pal; uniform vec2 u_roots[8]; out vec4 outColor;
+uniform vec3 u_colors[8]; uniform vec2 u_roots[8]; out vec4 outColor;
 float keep(float v){return v*u_one;}
 vec2 ds_add(vec2 a,vec2 b){
  float t1=keep(a.x+b.x);float e=keep(t1-a.x);
@@ -68,8 +68,7 @@ void main(){
   if(converged)break;
  }
  if(!converged){outColor=vec4(.015,.02,.025,1.);return;}
- float hue=float(rootIndex)/d;
- vec3 color=.52+.46*cos(6.28318530718*(hue+u_pal));
+ vec3 color=u_colors[rootIndex];
  float light=.32+.68*exp(-.025*float(n));
  outColor=vec4(color*light,1.);
 }`;
@@ -106,7 +105,25 @@ export function createNewtonRenderer(canvas: HTMLCanvasElement, preserve = false
   const pos = gl.getAttribLocation(program, "a_pos");
   gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const U = { res: u("u_res"), center: u("u_center"), scale: u("u_scale"), one: u("u_one"), deep: u("u_deep"), degree: u("u_degree"), iter: u("u_iter"), pal: u("u_pal"), roots: u("u_roots[0]") };
+  const U = { res: u("u_res"), center: u("u_center"), scale: u("u_scale"), one: u("u_one"), deep: u("u_deep"), degree: u("u_degree"), iter: u("u_iter"), colors: u("u_colors[0]"), roots: u("u_roots[0]") };
+  // Resolve global CSS colors once, outside the animation's hot path. Canvas
+  // converts oklch tokens to the sRGB values used by WebGL output.
+  const style = getComputedStyle(document.documentElement);
+  const swatch = document.createElement("canvas");
+  swatch.width = 1; swatch.height = 1;
+  const ctx = swatch.getContext("2d", { willReadFrequently: true });
+  if (!ctx) { gl.deleteBuffer(buffer); gl.deleteProgram(program); return null; }
+  const themes = new Map<number, Float32Array>();
+  for (const [degree, tokens] of Object.entries(newtonColorThemes)) {
+    const colors = new Float32Array(24);
+    tokens.forEach((token, index) => {
+      ctx.fillStyle = style.getPropertyValue(`--newton-${token}`).trim();
+      ctx.fillRect(0, 0, 1, 1);
+      const pixel = ctx.getImageData(0, 0, 1, 1).data;
+      for (let channel = 0; channel < 3; channel++) colors[index * 3 + channel] = (pixel[channel] ?? 0) / 255;
+    });
+    themes.set(Number(degree), colors);
+  }
   let lastDegree = 0;
   return {
     render(v: NewtonView) {
@@ -124,8 +141,10 @@ export function createNewtonRenderer(canvas: HTMLCanvasElement, preserve = false
           roots[2 * i + 1] = Math.sin(2 * Math.PI * i / v.degree);
         }
         gl.uniform2fv(U.roots, roots); lastDegree = v.degree;
+        const colors = themes.get(v.degree);
+        if (colors) gl.uniform3fv(U.colors, colors);
       }
-      gl.uniform3f(U.pal, ...v.palette); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     dispose(loseContext = false) {
       gl.deleteBuffer(buffer); gl.deleteProgram(program);

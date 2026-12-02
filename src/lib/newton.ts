@@ -1,6 +1,15 @@
 import type { ZoomPoint } from "./fractals";
 
 export type NewtonPoint = ZoomPoint & { degree: number };
+/** Semantic CSS tokens in root order; boundary shading changes brightness only. */
+export const newtonColorThemes: Record<number, readonly string[]> = {
+  3: ["lime", "pink", "cyan"],
+  4: ["coral", "yellow", "violet", "turquoise"],
+  5: ["pink", "cobalt", "mint", "peach", "violet"],
+  6: ["cyan", "fuchsia", "yellow", "cobalt", "tangerine", "mint"],
+  7: ["lime", "violet", "coral", "cyan", "yellow", "cobalt", "pink"],
+  8: ["pink", "mint", "tangerine", "cobalt", "yellow", "violet", "cyan", "coral"],
+};
 export type Complex = readonly [number, number];
 
 /** Newton's method for z^degree − 1, used to verify the curated boundary cycles. */

@@ -37,3 +37,4 @@ use the editor.
 - Julia sets reuse the Mandelbrot shader via a `julia` constant on ZoomPoint/View; zoom targets are the repelling fixed point of z²+c (always on the set, self-similar).
 - Historical-figure notes are data in src/lib/people.ts, rendered by src/components/PersonNote.tsx (Radix dialog); portraits are CDN asset pointers under src/assets and each note keeps its own photo licence credit.
 - Newton destinations and CPU verification math live in src/lib/newton.ts; src/lib/newton-gl.ts renders roots-of-unity polynomials with normalized reciprocals and df64, and Newton thumbnails share one offscreen context, so boundary targets stay verifiable without coupling Newton math to escape-time rendering.
+- Newton root palettes reference semantic tokens from src/styles.css; the renderer resolves them to sRGB once per context and uploads indexed colors, keeping thumbnail and animated basin colors consistent without per-frame CSS reads.

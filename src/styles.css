@@ -76,6 +76,18 @@
 }
 
 :root {
+  --newton-lime: oklch(0.92 0.25 125);
+  --newton-pink: oklch(0.72 0.27 350);
+  --newton-cyan: oklch(0.86 0.16 195);
+  --newton-coral: oklch(0.69 0.24 22);
+  --newton-yellow: oklch(0.94 0.2 100);
+  --newton-violet: oklch(0.58 0.28 300);
+  --newton-turquoise: oklch(0.79 0.18 170);
+  --newton-cobalt: oklch(0.53 0.28 265);
+  --newton-mint: oklch(0.92 0.14 155);
+  --newton-peach: oklch(0.82 0.14 55);
+  --newton-fuchsia: oklch(0.63 0.29 330);
+  --newton-tangerine: oklch(0.74 0.2 48);
   --radius: 0.625rem;
   --background: oklch(0.13 0.02 280);
   --foreground: oklch(0.95 0.01 80);

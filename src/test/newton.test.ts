@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { newtonPoints, newtonStep, type Complex } from "@/lib/newton";
+import { newtonColorThemes, newtonPoints, newtonStep, type Complex } from "@/lib/newton";
 
 describe("Newton destinations", () => {
+  it.each([3, 4, 5, 6, 7, 8])("assigns exactly %i distinct base colors to its roots", (degree) => {
+    const colors = newtonColorThemes[degree];
+    expect(colors).toHaveLength(degree);
+    expect(new Set(colors).size).toBe(degree);
+  });
   it("provides exactly six distinct zoom destinations", () => {
     expect(newtonPoints).toHaveLength(6);
     expect(new Set(newtonPoints.map((p) => p.id)).size).toBe(6);
