@@ -47,16 +47,29 @@ function Zoom() {
     let last = performance.now();
     let raf = 0;
     let lastDrawn = -1;
+    // Adaptive resolution: deep zooms switch to slower emulated-double math and
+    // more iterations, so lower the render resolution while animating to keep ~50fps.
+    let quality = 1;
+    let smoothDt = 1 / 60;
+    let sharpDrawn = false;
     const frame = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       const s = state.current;
       if (s.playing) s.elapsed = Math.min(total, s.elapsed + dt);
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      smoothDt = smoothDt * 0.9 + dt * 0.1;
+      if (s.playing) {
+        if (smoothDt > 1 / 40) quality = Math.max(0.35, quality * 0.97);
+        else if (smoothDt < 1 / 55) quality = Math.min(1, quality * 1.01);
+        sharpDrawn = false;
+      }
+      const sharp = !s.playing && !sharpDrawn;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (s.playing ? quality : 1);
       const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
       const resized = canvas.width !== w || canvas.height !== h;
       if (resized) { canvas.width = w; canvas.height = h; }
-      if (resized || s.elapsed !== lastDrawn) {
+      if (resized || sharp || s.elapsed !== lastDrawn) {
+        if (!s.playing) sharpDrawn = true;
         // ease in at the very start so the zoom doesn't jerk
         const t = s.elapsed < 1.5 ? (s.elapsed * s.elapsed) / 3 : s.elapsed - 0.75;
         const sc = Math.max(point.endScale, START_SCALE * Math.exp(-SPEED * t));
