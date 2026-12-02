@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Fractal rendering
+- Fractals render with WebGL2 fragment shaders in src/lib/*-gl.ts; deep zooms switch to emulated double-float (df64) math — float32 alone pixelates past ~1e-5.
+- Thumbnails are rendered client-side via one shared offscreen WebGL context into data URLs, to avoid exceeding browser WebGL context limits.
+- Zoom destinations live as data in src/lib/fractals.ts; add new categories as new route folders under the start screen.

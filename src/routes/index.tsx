@@ -1,23 +1,55 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { mandelbrotPoints } from "@/lib/fractals";
+import { useThumbnails } from "@/components/useThumbnails";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Abyss — Fractal Explorer" },
+      { name: "description", content: "Explore infinite fractals with real-time GPU zoom animations." },
+      { property: "og:title", content: "Abyss — Fractal Explorer" },
+      { property: "og:description", content: "Explore infinite fractals with real-time GPU zoom animations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const preview = mandelbrotPoints.slice(0, 1);
+
 function Index() {
+  const thumbs = useThumbnails(preview, 900, 600);
+  const src = thumbs[preview[0]!.id];
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen px-6 py-16 md:px-12">
+      <header className="mx-auto max-w-6xl">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Fractal explorer</p>
+        <h1 className="mt-4 font-display text-6xl leading-none md:text-8xl">Abyss</h1>
+        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+          Infinite shapes drawn from a single equation. Choose a family, pick a destination, and fall in.
+        </p>
+      </header>
+      <section className="mx-auto mt-16 grid max-w-6xl gap-6 md:grid-cols-3">
+        <Link
+          to="/mandelbrot"
+          className="group overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary md:col-span-2"
+        >
+          <div className="aspect-[3/2] overflow-hidden bg-muted">
+            {src && <img src={src} alt="Mandelbrot set close-up" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />}
+          </div>
+          <div className="p-6">
+            <p className="font-mono text-xs text-primary">01 · Escape-time</p>
+            <h2 className="mt-2 font-display text-3xl">Mandelbrot set</h2>
+            <p className="mt-2 text-muted-foreground">z → z² + c. Five hand-picked deep zooms into the most famous fractal.</p>
+          </div>
+        </Link>
+        <div className="flex flex-col justify-end rounded-2xl border border-dashed border-border p-6 text-muted-foreground">
+          <p className="font-mono text-xs">02 · More families</p>
+          <h2 className="mt-2 font-display text-2xl text-foreground/60">Coming soon</h2>
+          <p className="mt-2 text-sm">Julia sets, Burning Ship, Newton fractals and more.</p>
+        </div>
+      </section>
+    </main>
   );
 }
